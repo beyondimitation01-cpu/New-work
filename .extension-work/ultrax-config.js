@@ -1,1 +1,27 @@
-!function(){"use strict";const _="hzlajptzsscmzjblodgb",e=`https://${_}.supabase.co`,i=`${e}/functions/v1`,l="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6Imh6bGFqcHR6c3NjbXpqYmxvZGdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwNjkwMzYsImV4cCI6MjEwMTY0NTAzNn0.Ofy5NoT_s-rXSOea1EITikiH8-iWjkHan0ky_7UeNTQ";globalThis.__ULTRAX_SUPABASE_PROJECT_REF=_,globalThis.__ULTRAX_SUPABASE_URL=e,globalThis.__ULTRAX_FUNCTION_BASE_URL=i,globalThis.__ULTRAX_SUPABASE_ANON_KEY=l,globalThis.__SUPABASE_ANON_KEY=l,globalThis.__ULTRAX_ENDPOINTS=Object.freeze({validateKey:`${i}/validate-key`,licenseCheck:`${i}/license-check`,sessionBind:`${i}/ultrax-session-bind`,tier:`${i}/ultrax-tier`,upload:`${i}/ultrax-upload`,createProject:`${i}/ultrax-create-project`,publishProject:`${i}/ultrax-publish-project`,downloadProject:`${i}/ultrax-download-project`,resetProject:`${i}/ultrax-reset-project`}),globalThis.__ULTRAX_AI_PROMPT_URL=`${i}/ultrax-tier`,globalThis.__ULTRAX_AI_PROMPT_SUPABASE_ANON_KEY=l}();
+(function(){
+  'use strict';
+  // Minimal safe UltraX config to avoid syntax errors when loading in the service worker.
+  // This provides only the values the background script needs at runtime so the worker can start.
+  const ULTRAX_BACKEND_BASE = 'https://hzlajptzsscmzjblodgb.supabase.co/functions/v1';
+  const ULTRAX_METHOD_ENDPOINTS = {
+    auto: `${ULTRAX_BACKEND_BASE}/v3-visual-edit`,
+    visual_edit: `${ULTRAX_BACKEND_BASE}/v3-visual-edit`,
+    fix_error: `${ULTRAX_BACKEND_BASE}/v3-fix-error`,
+    ultrax_ilimited: `${ULTRAX_BACKEND_BASE}/v3-fix-error`
+  };
+
+  globalThis.ULTRAX_CONFIG = {
+    backendBase: ULTRAX_BACKEND_BASE,
+    methodEndpoints: ULTRAX_METHOD_ENDPOINTS
+  };
+
+  // Provide harmless fallbacks for helper functions that may be referenced by the background
+  // script but are not strictly necessary for the extension to register. If your real
+  // implementations are required for full behavior, restore them later.
+  if (typeof globalThis.publishNativeChatMask !== 'function') {
+    globalThis.publishNativeChatMask = async function() { return; };
+  }
+  if (typeof globalThis.extractNativeMaskFileNames !== 'function') {
+    globalThis.extractNativeMaskFileNames = function(payload) { return []; };
+  }
+})();
