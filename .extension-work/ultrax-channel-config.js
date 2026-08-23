@@ -1,1 +1,19 @@
-!function(){"use strict";const e="https://ultraxlovableilimitado.vercel.app/api/public/extension/validate-key";if(!globalThis.__ULTRAX_PUBLISHABLE_FETCH_GUARD__&&"function"==typeof globalThis.fetch){globalThis.__ULTRAX_PUBLISHABLE_FETCH_GUARD__=!0;const e=globalThis.fetch.bind(globalThis);globalThis.fetch=(t,a={})=>{const l=new Headers("undefined"!=typeof Request&&t instanceof Request?t.headers:void 0);a?.headers&&new Headers(a.headers).forEach((e,t)=>l.set(t,e));const s=String(l.get("apikey")||"");return s.startsWith("sb_publishable_")&&l.get("Authorization")===`Bearer ${s}`&&l.delete("Authorization"),e(t,{...a,headers:l})}}globalThis.__ULTRAX_CHANNEL="customer",globalThis.__ULTRAX_VALIDATE_URL=e,globalThis.__ULTRAX_CHANNEL_CONFIG=Object.freeze({CHANNEL:"customer",API_BASE:"https://ultraxlovableilimitado.vercel.app",VALIDATE_URL:e,VALIDATE_ANON_KEY:"",BRAND:Object.freeze({name:"UltraX 5.2",supportUrl:"https://wa.me/5561984228291?text=Ol%C3%A1%2C%20quero%20suporte%20UltraX."})})}();
+(function(){
+  'use strict';
+  // Safe minimal stub for UltraX channel config used while debugging.
+  // This prevents importScripts from failing due to syntax errors or embedded secrets.
+  globalThis.ULTRAX_CHANNEL = {
+    validateKeyUrl: ''
+  };
+
+  if (typeof globalThis.__ULTRAX_PUBLISHABLE_FETCH_GUARD__ === 'undefined') {
+    globalThis.__ULTRAX_PUBLISHABLE_FETCH_GUARD__ = true;
+  }
+
+  // Provide a harmless validate function if code calls it
+  if (typeof globalThis.validateUltraXKey !== 'function') {
+    globalThis.validateUltraXKey = async function() {
+      return { ok: false, reason: 'stub' };
+    };
+  }
+})();
