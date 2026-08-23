@@ -1,4 +1,15 @@
-try{importScripts("ultrax-channel-config.js"),importScripts("ultrax-config.js")}catch(e){console.warn("Unable to load UltraX config",e)}async function enableSidePanelManualMode(){if(chrome.sidePane[...]
+try {
+  importScripts('ultrax-channel-config.js');
+  console.log('Loaded ultrax-channel-config.js');
+} catch (e) {
+  console.error('Failed loading ultrax-channel-config.js', e);
+}
+try {
+  importScripts('ultrax-config.js');
+  console.log('Loaded ultrax-config.js');
+} catch (e) {
+  console.error('Failed loading ultrax-config.js', e);
+}
 
 (function() {
   'use strict';
@@ -199,7 +210,7 @@ try{importScripts("ultrax-channel-config.js"),importScripts("ultrax-config.js")}
     const hasQuestionMark = /[?¿]/.test(text);
     const asksOpinion = /\b(o que acha|que acha|qual sua opiniao|sua opiniao|voce acha|você acha|what do you think|your opinion|que opinas|que piensas|qué opinas|qué piensas)\b/i.test(lower);
     const asksToLook = /\b(olha|veja|ta vendo|est[aá] vendo|consegue ver|look|see this|mira|ves esto|puedes ver)\b/i.test(lower);
-    const clearCommand = /\b(faca|faça|crie|criar|implemente|altere|alterar|mude|mudar|troque|trocar|corrija|corrigir|remova|remover|adicione|adicionar|substitua|substituir|aplique|aplicar|execu[...]
+    const clearCommand = /\b(faca|faça|crie|criar|implemente|altere|alterar|mude|mudar|troque|trocar|corrija|corrigir|remova|remover|adicione|adicionar|substitua|substituir|aplique|aplicar|execu[...]/
     const softSuggestion = /\b(poderia|seria melhor|talvez|sugestao|sugestão|melhorar isso|improve this|maybe|could|should i|deberia|podria|podría|sugerencia)\b/i.test(lower);
     const attachmentOnlyContext = hasAttachments && (!clearCommand || asksToLook || hasQuestionMark);
 
@@ -212,7 +223,7 @@ try{importScripts("ultrax-channel-config.js"),importScripts("ultrax-config.js")}
       };
     }
 
-    if ((asksOpinion || softSuggestion || hasQuestionMark || asksToLook) && !/\b(faca agora|faça agora|execute agora|pode fazer|pode executar|do it|apply it|hazlo|aplicalo|apl[ií]calo)\b/i.test[...]
+    if ((asksOpinion || softSuggestion || hasQuestionMark || asksToLook) && !/\b(faca agora|faça agora|execute agora|pode fazer|pode executar|do it|apply it|hazlo|aplicalo|apl[ií]calo)\b/i.test[...])
       return {
         intent: 'question_or_reference_only',
         shouldEdit: false,
@@ -386,7 +397,12 @@ try{importScripts("ultrax-channel-config.js"),importScripts("ultrax-config.js")}
   }
 
   // O fluxo compilado usa fetch diretamente; instala o roteador que respeita o seletor.
-  importScripts('ultrax-background-fetch-router.js');
+  try {
+    importScripts('ultrax-background-fetch-router.js');
+    console.log('Loaded ultrax-background-fetch-router.js');
+  } catch (e) {
+    console.error('Failed loading ultrax-background-fetch-router.js', e);
+  }
 
   console.log('[MethodHandler] Módulo carregado');
 })();
