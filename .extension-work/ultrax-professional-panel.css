@@ -1,0 +1,162 @@
+:root {
+  --ux-bg: #07050c;
+  --ux-surface: rgba(18, 12, 28, .96);
+  --ux-surface-2: rgba(27, 17, 42, .92);
+  --ux-border: rgba(210, 176, 255, .18);
+  --ux-accent: #b66cff;
+  --ux-accent-2: #7c3aed;
+  --ux-text: #f7f2ff;
+  --ux-muted: #a99bb9;
+}
+
+html, body, .app-shell, .main-area { background: var(--ux-bg) !important; }
+.app-shell { min-width: 0 !important; }
+.sidebar {
+  width: 54px !important;
+  background: linear-gradient(180deg, #12091d 0%, #08060d 100%) !important;
+  border-right: 1px solid var(--ux-border) !important;
+}
+.panel-header {
+  min-height: 56px !important;
+  padding: 0 14px !important;
+  background: rgba(10, 7, 16, .92) !important;
+  border-bottom: 1px solid var(--ux-border) !important;
+  backdrop-filter: blur(18px);
+}
+.header-title { font-size: 14px !important; letter-spacing: .04em !important; }
+.hero-section {
+  min-height: 150px !important;
+  max-height: 190px !important;
+  border-bottom: 1px solid var(--ux-border) !important;
+}
+.hero-section::after {
+  content: "AMBIENTE SEGURO • ULTRAX PRO";
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 4;
+  padding: 5px 9px;
+  border: 1px solid rgba(182,108,255,.38);
+  border-radius: 999px;
+  background: rgba(7,5,12,.72);
+  color: #d9baff;
+  font: 800 8px/1.2 Inter,Segoe UI,sans-serif;
+  letter-spacing: .12em;
+}
+.hero-text-over { left: 16px !important; bottom: 42px !important; }
+.hero-brand { font-size: clamp(22px, 8vw, 31px) !important; letter-spacing: .04em !important; }
+.hero-sub { font-size: 9px !important; letter-spacing: .16em !important; color: #c8bbd7 !important; }
+.context-bar {
+  min-height: 34px !important;
+  padding: 8px 14px !important;
+  background: #0c0812 !important;
+  border-bottom: 1px solid var(--ux-border) !important;
+  color: #cbb8df !important;
+}
+.chat-area { padding: 16px !important; background: radial-gradient(circle at 50% 20%,rgba(124,58,237,.07),transparent 42%),#07050c !important; }
+.chat-empty { color: var(--ux-muted) !important; }
+.empty-icon { color: var(--ux-accent) !important; filter: drop-shadow(0 0 12px rgba(182,108,255,.55)); }
+.input-footer {
+  padding: 12px !important;
+  background: rgba(10,7,16,.96) !important;
+  border-top: 1px solid var(--ux-border) !important;
+  box-shadow: 0 -18px 48px rgba(0,0,0,.34) !important;
+}
+.input-top-row {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+.input-label { display: none !important; }
+.method-selector-group {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  padding: 9px !important;
+  border: 1px solid var(--ux-border) !important;
+  border-radius: 14px !important;
+  background: var(--ux-surface) !important;
+}
+.method-label { font-size: 8px !important; letter-spacing: .14em !important; color: #bcaaca !important; }
+.method-select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  padding: 0 34px 0 11px !important;
+  border: 1px solid rgba(182,108,255,.42) !important;
+  border-radius: 10px !important;
+  background: #110a1b !important;
+  color: var(--ux-text) !important;
+  font-weight: 800 !important;
+}
+.ultrax-method-runtime-status {
+  position: static !important;
+  display: grid !important;
+  grid-template-columns: 8px minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 0 8px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 8px 9px !important;
+  border: 1px solid rgba(182,108,255,.2) !important;
+  border-radius: 10px !important;
+  background: rgba(182,108,255,.07) !important;
+  box-shadow: none !important;
+}
+.ultrax-status-copy { min-width: 0 !important; }
+.ultrax-status-copy strong { display: block; color: #f5ebff !important; font-size: 9px !important; letter-spacing: .08em !important; }
+.ultrax-status-copy small { display: block; margin-top: 2px; color: #b9a9c9 !important; font-size: 9px !important; line-height: 1.3 !important; }
+.ultrax-credit-signal {
+  grid-column: 2;
+  margin-top: 5px;
+  color: #978aa4;
+  font-size: 8px;
+  font-weight: 700;
+}
+.ultrax-credit-signal[data-state="used"] { color: #fca5a5; }
+.ultrax-credit-signal[data-state="not_used"] { color: #86efac; }
+.btn-ai-optimize {
+  min-width: 108px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--ux-border) !important;
+  background: var(--ux-surface) !important;
+}
+.input-row {
+  margin-top: 8px !important;
+  min-height: 52px !important;
+  border: 1px solid rgba(182,108,255,.32) !important;
+  border-radius: 16px !important;
+  background: #100919 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.03),0 10px 30px rgba(0,0,0,.24) !important;
+}
+#btn-send { border-radius: 12px !important; background: linear-gradient(135deg,#a855f7,#7c3aed) !important; box-shadow: 0 6px 20px rgba(124,58,237,.35) !important; }
+
+@media (max-width: 390px) {
+  .sidebar { width: 46px !important; }
+  .panel-header { padding: 0 10px !important; }
+  .hero-section { min-height: 132px !important; }
+  .hero-text-over { left: 12px !important; }
+  .input-footer { padding: 9px !important; }
+  .input-top-row { grid-template-columns: 1fr !important; }
+  .btn-ai-optimize { min-height: 38px !important; width: 100% !important; }
+}
+
+@media (min-width: 600px) {
+  .sidebar { width: 62px !important; }
+  .panel-header { padding-inline: 20px !important; }
+  .hero-section { min-height: 180px !important; }
+  .chat-area { padding: 22px !important; }
+  .input-footer { padding: 14px 18px !important; }
+  .method-selector-group { grid-template-columns: minmax(150px,.8fr) minmax(220px,1.2fr) !important; align-items: center !important; }
+  .method-label { position: absolute; top: 4px; left: 12px; }
+  .method-select { margin-top: 8px !important; }
+  .ultrax-method-runtime-status { margin-top: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

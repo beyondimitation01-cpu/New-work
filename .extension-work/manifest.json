@@ -1,0 +1,142 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "short_name": "UltraX 5.2",
+  "version": "5.2.0",
+  "version_name": "UltraX 5.2 Security",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/customer/icon16.png",
+    "48": "icons/customer/icon48.png",
+    "128": "icons/customer/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "webRequest",
+    "alarms",
+    "windows"
+  ],
+  "host_permissions": [
+    "https://lovable.dev/*",
+    "https://api.lovable.dev/*",
+    "https://*.lovable.dev/*",
+    "https://lovable.app/*",
+    "https://*.lovable.app/*",
+    "https://hzlajptzsscmzjblodgb.supabase.co/*",
+    "https://fbdcvuuixmvplqmoputz.supabase.co/*",
+    "https://www.googleapis.com/*",
+    "https://*.googleapis.com/*",
+    "https://storage.googleapis.com/*",
+    "https://*.storage.googleapis.com/*",
+    "http://localhost:8787/*",
+    "https://91-108-126-193.sslip.io/*",
+    "https://ultraxlovableilimitado.vercel.app/*",
+    "https://skillforge-ultrax.lovable.app/*"
+  ],
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/customer/icon16.png",
+      "48": "icons/customer/icon48.png",
+      "128": "icons/customer/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background-entry.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https: http://localhost:8787; img-src 'self' data: blob:; font-src 'self';"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lovable.dev/*",
+        "https://*.lovable.dev/*"
+      ],
+      "js": [
+        "lovable-token-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://lovable.dev/*",
+        "https://*.lovable.dev/*"
+      ],
+      "exclude_matches": [
+        "https://lovable.dev/dashboard*",
+        "https://*.lovable.dev/dashboard*"
+      ],
+      "js": [
+        "ultrax-floating-icon-remover.js",
+        "ultrax-publish-route-shim.js",
+        "content-script.js",
+        "ultrax-native-attachment-unified.js",
+        "ultrax-native-attachment-trigger.js",
+        "ultrax-native-composer-bridge.js",
+        "ultrax-native-visual-mode-fix.js",
+        "ultrax-native-chat-mask-fix.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://lovable.dev/*",
+        "https://*.lovable.dev/*"
+      ],
+      "js": [
+        "lovable-dom-patch.js",
+        "ultrax-security-brand-patch.js",
+        "ultrax-method-label.js",
+        "ultrax-hide-execution-report.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ultrax-runtime-compat.js",
+        "ultrax-create-project-bridge.js",
+        "ultrax-publish-project-bridge.js",
+        "ultrax-paste-attachment-bridge.js",
+        "ultrax-notes-bridge.js",
+        "ultrax-remover-bridge.js",
+        "ultrax-watermark-bridge.js",
+        "ultrax-attachment-thumbs-bridge.js",
+        "ultrax-chat-history.js",
+        "ultrax-notes-page-modal.js",
+        "assets/ultrax-hero.jpg",
+        "assets/ultrax-create-project-icon.png",
+        "assets/ultrax-logo-GE5l_aiy.png",
+        "ultrax-native-composer-core.js",
+        "ultrax-intro-fullscreen.css",
+        "ultrax-layout-refresh.css"
+      ],
+      "matches": [
+        "https://lovable.dev/*",
+        "https://*.lovable.dev/*"
+      ]
+    },
+    {
+      "resources": [
+        "ultrax-intro-fullscreen.css",
+        "ultrax-layout-refresh.css"
+      ],
+      "matches": [
+        "https://lovable.dev/*",
+        "https://*.lovable.dev/*"
+      ]
+    }
+  ]
+}
