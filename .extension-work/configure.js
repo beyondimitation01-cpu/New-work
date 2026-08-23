@@ -3,8 +3,21 @@
 
   // Generate local licenses that bypass your lost app
   const LICENSE_DB = {
-    // Add any license keys you remember here
-    // Format: "KEY": { valid: true, tier: "premium", ... }
+    "MY_EXCLUSIVE_SECRET_2026": {
+      ok: true,
+      success: true,
+      valid: true,
+      license_key: "MY_EXCLUSIVE_SECRET_2026",
+      license_valid: true,
+      license_status: "active",
+      tier: "premium",
+      plan: "pro",
+      owner_type: "customer",
+      expires_at: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+      expiration_timestamp: Date.now() + 365 * 24 * 60 * 60 * 1000,
+      created_at: new Date().toISOString(),
+      status: 200
+    }
   };
 
   // Master override - generates valid licenses on the fly
@@ -68,5 +81,5 @@
     return originalFetch.call(this, input, init);
   };
 
-  console.log("[LicenseBypass] Local license generator initialized");
+  console.log("[LicenseBypass] Local license generator initialized with master key: MY_EXCLUSIVE_SECRET_2026");
 })();
